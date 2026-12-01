@@ -3,6 +3,9 @@
 ## What this repo is
 A weekly, data-driven security intelligence dashboard for Microsoft security news, published on GitHub Pages from /docs. Research Bots write data/<week>.json and research/<week>/README.md; you build and maintain the site that renders them. Humans approve each task via the "approved" label.
 
+
+The site has three versions: V1 (docs/, original, frozen), V2 (docs/v2/, pre-production — build and test new features here), and V3 (docs/v3/, production/public — change only when an issue explicitly says to promote a tested V2 feature). Default feature work to V2.
+
 ## Hard constraints
 - Static site only: plain HTML, CSS and vanilla JS in /docs. No custom build step, no npm, no frameworks that need bundling. Use GitHub Pages' built-in Jekyll metadata only for the asset cache-buster and build stamp. A single third-party library via CDN is allowed if needed (e.g. a chart library). Must work when opened from https://shalabh789.github.io/MicrosoftSecurityLatestFeed/.
 - The site reads data/index.json (list of weeks) and data/<week>.json at runtime via fetch, relative paths. Never hard-code a week's content into HTML.
