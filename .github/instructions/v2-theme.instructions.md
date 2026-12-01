@@ -4,9 +4,12 @@ applyTo: "docs/v2/**"
 
 # V2 of the Microsoft Security Latest Feed (docs/v2/)
 
-V2 is a redesign of the same dashboard. It lives only in docs/v2/ and publishes at
-https://shalabh789.github.io/MicrosoftSecurityLatestFeed/v2/. V1 (docs/index.html, docs/app.js,
-docs/styles.css) is a separate, live site and must not change when you work on V2.
+V2 is the pre-production / staging page. New features and changes are built and tested here
+first. It lives only in docs/v2/ and publishes at
+https://shalabh789.github.io/MicrosoftSecurityLatestFeed/v2/. Once a feature is validated in
+V2 and the owner approves, a separate issue promotes it to V3 (production). V1
+(docs/index.html, docs/app.js, docs/styles.css) and V3 (docs/v3/) are separate, live sites
+and must not change when you work on V2.
 
 ## Overrides to .github/copilot-instructions.md (for docs/v2/ only)
 - The "Look and feel" section of .github/copilot-instructions.md does NOT apply to V2. Use the design
@@ -19,7 +22,7 @@ docs/styles.css) is a separate, live site and must not change when you work on V
 ## Scope
 - Change files in docs/v2/ only. Do not modify, rename or delete anything outside docs/v2/ unless the
   issue explicitly names that file.
-- Do not link V2 from V1 or V1 from V2.
+- Do not link V2 from V1 or V3, or V1 or V3 from V2.
 - docs/v2/index.html must keep `<meta name="robots" content="noindex">` until the owner says V2 is launched.
 
 ## Design system (reuse it; do not invent a new look)
