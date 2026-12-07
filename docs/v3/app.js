@@ -1,10 +1,6 @@
 (() => {
   "use strict";
 
-  const TYPE_NAMES = {
-    video: "Video", x: "X", threat: "Threat", cve: "CVE",
-    blog: "Blog", learn: "Learn", reddit: "Reddit", change: "Change", roadmap: "Roadmap"
-  };
   const FAMILY_MAP = {
     defender: "Defender", sentinel: "Sentinel", entra: "Entra", purview: "Purview",
     intune: "Intune", "security copilot": "Security Copilot", azure: "Azure",
@@ -24,6 +20,17 @@
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? String(value || "Date unavailable") :
       new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeZone: "UTC" }).format(date);
+  };
+  const weekLabel = (entry) => {
+    const start = /^(\d{4})-(\d{2})-(\d{2})/.exec(entry.start || "");
+    const end = /^(\d{4})-(\d{2})-(\d{2})/.exec(entry.end || "");
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    if (!start || !end || !months[Number(start[2]) - 1] || !months[Number(end[2]) - 1]) return entry.week;
+    const first = `${months[Number(start[2]) - 1]} ${Number(start[3])}`;
+    const last = `${months[Number(end[2]) - 1]} ${Number(end[3])}`;
+    if (start[1] !== end[1]) return `${first}, ${start[1]} – ${last}, ${end[1]}`;
+    if (start[2] !== end[2]) return `${first} – ${last}, ${end[1]}`;
+    return `${first}–${Number(end[3])}, ${end[1]}`;
   };
   const generatedDateValue = (value) => {
     const date = new Date(value);
@@ -73,7 +80,6 @@
     page: 0,
     theme: document.documentElement.dataset.theme || "dark",
     section: "",
-    type: "",
     learnProduct: "",
     expandedMedia: { video: false, x: false },
     expandedCves: false,
@@ -93,7 +99,6 @@
     const activeSection = state.section || parseHash().section;
     const values = {
       week: controls.week.value,
-      type: state.type || "",
       q: controls.search.value.trim(),
       learnProduct: state.learnProduct,
       learnStatus: controls.learnStatus.value,
@@ -111,7 +116,6 @@
   function applyHash(params) {
     state.syncing = true;
     state.section = params.section || "";
-    state.type = params.type || "";
     state.learnProduct = params.learnProduct || "";
     controls.search.value = params.q || "";
     const fields = {
@@ -133,7 +137,6 @@
 
   function selectedFilterItems() {
     return state.data.items.filter((item) => {
-      if (state.type && item.type !== state.type) return false;
       const query = controls.search.value.trim().toLocaleLowerCase();
       if (!query) return true;
       const searchable = [
@@ -150,20 +153,6 @@
     controls.learnFrom.max = end;
     controls.learnTo.min = start;
     controls.learnTo.max = end;
-  }
-
-  function renderTypeChips() {
-    const active = state.type || "";
-    $("#type-chips").innerHTML = Object.entries(TYPE_NAMES).map(([type, label]) =>
-      `<button class="chip" type="button" data-type="${type}" aria-pressed="${active === type}">${label} <span>${count(state.data.items.filter((item) => item.type === type))}</span></button>`
-    ).join("");
-    $("#type-chips").querySelectorAll("[data-type]").forEach((button) => {
-      button.addEventListener("click", () => {
-        state.type = state.type === button.dataset.type ? "" : button.dataset.type;
-        state.page = 0;
-        render();
-      });
-    });
   }
 
   function renderTiles(items) {
@@ -212,22 +201,8 @@
       const index = themes.indexOf(theme);
       const available = (theme.item_ids || []).filter((id) => itemMap.has(id));
       const representative = available.map((id) => itemMap.get(id)).sort((a, b) => engagementScore(b) - engagementScore(a))[0];
-      return `<article class="theme-card"><p class="eyebrow">Theme ${index + 1}</p><h3>${escapeHtml(theme.name)}</h3><p class="theme-summary">${escapeHtml(theme.summary)}</p>${representative ? linkedImageMarkup(representative, `${theme.name}: ${representative.title}`) : ""}<button class="button secondary" type="button" data-theme-index="${index}">Explore ${count(available)} items</button></article>`;
+      return `<article class="theme-card"><p class="eyebrow">Theme ${index + 1}</p><h3>${escapeHtml(theme.name)}</h3><p class="theme-summary">${escapeHtml(theme.summary)}</p>${representative ? linkedImageMarkup(representative, `${theme.name}: ${representative.title}`) : ""}</article>`;
     }).join("") || '<p class="muted">No themes match the current filters.</p>';
-    $("#theme-grid").querySelectorAll("[data-theme-index]").forEach((button) => {
-      button.addEventListener("click", () => openTheme(Number(button.dataset.themeIndex), items));
-    });
-  }
-
-  function openTheme(index, items) {
-    const theme = state.data.themes[index];
-    const map = new Map(items.map((item) => [item.id, item]));
-    $("#theme-dialog-title").textContent = theme.name;
-    $("#theme-dialog-summary").textContent = theme.summary;
-    $("#theme-dialog-items").innerHTML = (theme.item_ids || []).map((id) => map.get(id)).filter(Boolean)
-      .map((item) => `<li><a href="${escapeHtml(itemUrl(item))}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a> <span class="muted">· ${escapeHtml(TYPE_NAMES[item.type] || item.type)} · ${escapeHtml(dateValue(item.date))}</span>${linkedImageMarkup(item, item.title)}</li>`).join("") ||
-      "<li>No matching items for the current filters.</li>";
-    $("#theme-dialog").showModal();
   }
 
   function imageMarkup(item, alt) {
@@ -247,6 +222,11 @@
     return `<div class="expandable-block"><p class="expandable-text clamped" style="--line-count:${lines}">${escapeHtml(text)}</p><button class="text-toggle" type="button" aria-expanded="false">Show more</button></div>`;
   }
 
+  function productTags(item) {
+    const products = allText(item.product).filter((product) => product.trim());
+    return products.length ? `<div class="product-tags">${products.map((product) => `<span class="badge">${escapeHtml(product)}</span>`).join("")}</div>` : "";
+  }
+
   function renderMedia(items, type, target, showEngagement = false) {
     const records = items.filter((item) => item.type === type).sort((a, b) => {
       if (type === "video") return Number(b.engagement?.views || 0) - Number(a.engagement?.views || 0);
@@ -263,7 +243,7 @@
       const description = type === "video" ? expandableMarkup(item.description, 3) : "";
       return `<article ${itemIdAttribute(item)} class="content-card media-card" data-item-id="${escapeHtml(item.id)}">
         ${linkedImageMarkup(item, item.title)}
-        <div class="card-copy"><h3><a href="${escapeHtml(itemUrl(item))}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a></h3><p>${escapeHtml(item.summary)}</p>${description}<p class="meta">${escapeHtml(caption)}</p></div>
+        <div class="card-copy">${type === "video" ? productTags(item) : ""}<h3><a href="${escapeHtml(itemUrl(item))}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a></h3><p>${escapeHtml(item.summary)}</p>${description}<p class="meta">${escapeHtml(caption)}</p></div>
       </article>`;
     }).join("") || '<p class="muted">No matching items.</p>';
     const toggle = $(`#${type}-toggle`);
@@ -363,7 +343,7 @@
     const records = items.filter((item) => item.type === "blog").sort((a, b) => new Date(b.date) - new Date(a.date));
     $("#blog-count").textContent = `${count(records)} posts`;
     $("#blog-grid").innerHTML = records.map((item) => `<article ${itemIdAttribute(item)} class="content-card" data-item-id="${escapeHtml(item.id)}">
-      <p class="eyebrow">${escapeHtml(allText(item.product).join(", ") || "Security")}</p>
+      ${productTags(item)}
       <h3><a href="${escapeHtml(itemUrl(item))}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a></h3>
       <p>${escapeHtml(item.summary)}</p>
       <p class="meta">${escapeHtml(dateValue(item.date))} · ${escapeHtml(item.source)}</p>
@@ -597,7 +577,8 @@
 
   function renderFooter() {
     const week = state.data.week;
-    $("#footer-week").textContent = week;
+    const entry = state.weeks.find((record) => record.week === controls.week.value);
+    $("#footer-week").textContent = entry ? weekLabel(entry) : week;
     $("#release-link").href = `https://github.com/shalabh789/MicrosoftSecurityLatestFeed/releases/tag/${encodeURIComponent(week)}`;
     const stamp = $("#build-stamp");
     const commit = stamp.dataset.commit || "";
@@ -626,7 +607,6 @@
     if (!state.data) return;
     const items = selectedFilterItems();
     state.filtered = items;
-    renderTypeChips();
     renderTiles(items);
     renderLeadership(items);
     renderThemes(items);
@@ -640,7 +620,6 @@
     renderProductStatusStrip(items);
     renderProducts(items);
     renderCommunity(items);
-    $("#filter-summary").textContent = `${count(items)} of ${count(state.data.items)} items match the current filters.`;
     renderKeyDates();
     $("#last-updated").textContent = `Updated ${dateValue(state.data.generated)}`;
     writeHash();
@@ -668,7 +647,7 @@
   function ensureWeekOption(week) {
     if ([...controls.week.options].some((option) => option.value === week)) return;
     const entry = state.weeks.find((record) => record.week === week);
-    if (entry) controls.week.add(new Option(entry.week, entry.week));
+    if (entry) controls.week.add(new Option(weekLabel(entry), entry.week));
   }
 
   async function boot() {
@@ -686,7 +665,7 @@
       const defaultWeek = state.weeks[0].week;
       const week = state.weeks.some((entry) => entry.week === params.week) ? params.week : defaultWeek;
       controls.week.innerHTML = state.weeks.slice(0, 10)
-        .map((entry) => `<option value="${escapeHtml(entry.week)}">${escapeHtml(entry.week)}</option>`).join("");
+        .map((entry) => `<option value="${escapeHtml(entry.week)}">${escapeHtml(weekLabel(entry))}</option>`).join("");
       ensureWeekOption(week);
       controls.week.value = week;
       await loadWeek(week);
@@ -719,11 +698,14 @@
   controls.week.addEventListener("change", async () => {
     try {
       await loadWeek(controls.week.value);
+      $("#week-error").hidden = true;
       applyHash({ week: controls.week.value, section: state.section });
       state.page = 0;
       render();
     } catch (error) {
-      $("#filter-summary").textContent = error.message;
+      controls.week.value = state.data.week;
+      $("#week-error").textContent = error.message;
+      $("#week-error").hidden = false;
     }
   });
   $("#cve-show-all").addEventListener("click", () => {
@@ -750,10 +732,6 @@
     $("#products").scrollIntoView({ behavior: "smooth" });
   });
   $("#theme-toggle").addEventListener("click", () => setTheme(state.theme === "dark" ? "light" : "dark"));
-  $("#theme-dialog-close").addEventListener("click", () => $("#theme-dialog").close());
-  $("#theme-dialog").addEventListener("click", (event) => {
-    if (event.target === $("#theme-dialog")) $("#theme-dialog").close();
-  });
   document.addEventListener("click", (event) => {
     const roadmapToggle = event.target.closest(".roadmap-toggle");
     if (roadmapToggle) {
