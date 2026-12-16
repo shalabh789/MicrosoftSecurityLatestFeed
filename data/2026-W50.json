@@ -69,7 +69,7 @@
  "themes": [
   {
    "name": "Research: NemesIIS and IIS exploitation driven by ARTEX",
-   "summary": "Two exploited Critical flaws dominated the week: CVE-2026-142748 in the .NET Framework runtime compilation pipeline, nicknamed NemesIIS, and CVE-2026-105519 in IIS, fixed by an out-of-band update on 10 December. Microsoft Threat Intelligence reports scanning followed by exploitation, with much post-breach activity driven by the ARTEX agentic attack framework. MSRC later clarified that the IIS update does not contain the .NET fix, so servers need both plus a restart. Microsoft also stresses that patching does not undo access gained through stolen machine keys or credentials, while Azure WAF rules can buy time.",
+   "summary": "Two exploited Critical flaws dominated the week: CVE-2026-142748 in the .NET Framework runtime compilation pipeline, nicknamed NemesIIS, and CVE-2026-105519 in IIS, fixed by an out-of-band update on 10 December. Microsoft Threat Intelligence reports scanning followed by exploitation, with much post-breach activity driven by the ARTEX agentic attack framework. MSRC later clarified that the IIS update does not contain the .NET fix, so servers need both plus a restart. Microsoft also stresses that patching does not undo access gained through stolen machine keys or credentials, while Azure WAF rules can buy time. A 14 December post describes a supply-chain credential-theft attack on hundreds of organizations using an agentic framework, possibly ARTEX-derived.",
    "item_ids": [
     "t04",
     "t05",
@@ -85,7 +85,8 @@
     "b11",
     "CVE-2026-142748",
     "CVE-2026-105519",
-    "r05"
+    "r05",
+    "t10"
    ]
   },
   {
@@ -109,9 +110,7 @@
     "t03",
     "x02",
     "x03",
-    "x06",
-    "v07",
-    "v10"
+    "x06"
    ]
   },
   {
@@ -658,31 +657,6 @@
    "exploited": null,
    "disclosed": null,
    "engagement": {
-    "views": 316
-   },
-   "related": [],
-   "change_date": null,
-   "change_type": null,
-   "id": "v07",
-   "type": "video",
-   "source": "Microsoft Security",
-   "product": [
-    "Other"
-   ],
-   "title": "Português | Resumo das Atualizações de Segurança - Dezembro 2026",
-   "url": "https://www.youtube.com/watch?v=T2Z7Q2AkvKQ",
-   "date": "2026-12-10T18:41:37+05:30",
-   "date_precision": "day",
-   "summary": "Portuguese-language briefing on Microsoft's December 2026 security update release and its highlights.",
-   "description": "Nosso mini-briefing de outubro traz uma visão geral da release de atualizações de segurança da Microsoft e a análise de alguns destaques do mês.",
-   "asset": "research/2026-W50/assets/yt-resumo-atualizacoes-seguranca-dezembro-2026-pt.jpg"
-  },
-  {
-   "severity": null,
-   "cvss": null,
-   "exploited": null,
-   "disclosed": null,
-   "engagement": {
     "views": 1159
    },
    "related": [],
@@ -734,31 +708,6 @@
    "exploited": null,
    "disclosed": null,
    "engagement": {
-    "views": 394
-   },
-   "related": [],
-   "change_date": null,
-   "change_type": null,
-   "id": "v10",
-   "type": "video",
-   "source": "Microsoft Security",
-   "product": [
-    "Other"
-   ],
-   "title": "Español | Resumen de Actualizaciones de Seguridad - Diciembre 2026",
-   "url": "https://www.youtube.com/watch?v=27A4i-EvxEA",
-   "date": "2026-12-10T21:00:27+05:30",
-   "date_precision": "day",
-   "summary": "Spanish-language briefing on Microsoft's December 2026 security updates and the most relevant vulnerabilities.",
-   "description": "Resumen de las actualizaciones de seguridad de Microsoft publicadas el 10 de noviembre de 2026, con las vulnerabilidades más relevantes del mes.",
-   "asset": "research/2026-W50/assets/yt-resumen-actualizaciones-seguridad-diciembre-2026-es.jpg"
-  },
-  {
-   "severity": null,
-   "cvss": null,
-   "exploited": null,
-   "disclosed": null,
-   "engagement": {
     "views": 1293
    },
    "related": [],
@@ -778,31 +727,6 @@
    "summary": "Mechanics clip: Windows 11 Execution Containers and Intune policy stop a local agent saving files to synced OneDrive.",
    "description": "Can you stop a local AI agent from saving files where it shouldn't? Microsoft Execution Containers in Windows 11 isolate local agents from the operations they perform. Here, an agent comparing invoices tries to save missing invoices to a cloud-synced OneDrive folder and is stopped immediately — Execution Containers and Intune policies set the boundaries for where the agent can",
    "asset": "research/2026-W50/assets/yt-execution-containers-windows-11.jpg"
-  },
-  {
-   "severity": null,
-   "cvss": null,
-   "exploited": null,
-   "disclosed": null,
-   "engagement": {
-    "views": 387
-   },
-   "related": [],
-   "change_date": null,
-   "change_type": null,
-   "id": "v12",
-   "type": "video",
-   "source": "Microsoft Security",
-   "product": [
-    "Other"
-   ],
-   "title": "Español | Resumen de Actualizaciones de Seguridad - Noviembre 2026",
-   "url": "https://www.youtube.com/watch?v=zITtuvdNLNI",
-   "date": "2026-12-11T18:30:12+05:30",
-   "date_precision": "day",
-   "summary": "Spanish-language briefing on Microsoft's November 2026 security update release, posted during this window.",
-   "description": "Resumen de las actualizaciones de seguridad de Microsoft publicadas el 10 de noviembre de 2026, con las vulnerabilidades más relevantes del mes.",
-   "asset": "research/2026-W50/assets/yt-resumen-actualizaciones-seguridad-noviembre-2026-es.jpg"
   },
   {
    "severity": null,
@@ -855,82 +779,6 @@
    "summary": "Mechanics explains how each AI agent is scored Low, Medium or High on runtime risk, exposure and blast radius.",
    "description": "How is AI agent risk scored? The Microsoft Security stack continuously rates each agent Low, Medium, or High across three dimensions: runtime risk (signs it's already compromised), exposure (misconfigurations, excessive permissions, or weak guardrails), and blast radius (the broader impact if it's misused).",
    "asset": "research/2026-W50/assets/yt-ai-agent-risk-runtime-exposure-blast-radius.jpg"
-  },
-  {
-   "severity": null,
-   "cvss": null,
-   "exploited": null,
-   "disclosed": null,
-   "engagement": {
-    "views": 1156
-   },
-   "related": [],
-   "change_date": null,
-   "change_type": null,
-   "id": "v15",
-   "type": "video",
-   "source": "Microsoft Security",
-   "product": [
-    "Entra"
-   ],
-   "title": "RSA ID Plus for Microsoft with Microsoft Entra ID",
-   "url": "https://www.youtube.com/watch?v=9lImd5BGE3w",
-   "date": "2026-12-11T22:30:40+05:30",
-   "date_precision": "day",
-   "summary": "Partner video: RSA ID Plus works with Entra ID for passwordless access and identity risk in hybrid estates.",
-   "description": "Identity blind spots and cloud dependency risk leave on-premises and hybrid environments exposed. RSA ID Plus for Microsoft works with Microsoft Entra ID to help you enforce Zero Trust, expand passwordless access, and manage identity risk.",
-   "asset": "research/2026-W50/assets/yt-rsa-id-plus-entra-id.jpg"
-  },
-  {
-   "severity": null,
-   "cvss": null,
-   "exploited": null,
-   "disclosed": null,
-   "engagement": {
-    "views": 715
-   },
-   "related": [],
-   "change_date": null,
-   "change_type": null,
-   "id": "v16",
-   "type": "video",
-   "source": "Microsoft Security",
-   "product": [
-    "Sentinel",
-    "Defender"
-   ],
-   "title": "itm8 SOC Managed XDR with Microsoft Sentinel and Microsoft Defender XDR",
-   "url": "https://www.youtube.com/watch?v=HxrtVuZ0pPA",
-   "date": "2026-12-12T00:30:04+05:30",
-   "date_precision": "day",
-   "summary": "Partner video: itm8 runs a 24/7 managed SOC on Sentinel and Defender XDR with OT and on-premises signals.",
-   "description": "itm8, a Microsoft Security Elite Partner, delivers 24/7 security expertise built on Microsoft Sentinel. It brings together Microsoft Defender XDR, Microsoft Entra ID, and signals from cloud, network, OT/ICS, and on-premises environments for unified protection.",
-   "asset": "research/2026-W50/assets/yt-itm8-soc-managed-xdr.jpg"
-  },
-  {
-   "severity": null,
-   "cvss": null,
-   "exploited": null,
-   "disclosed": null,
-   "engagement": {
-    "views": 1014
-   },
-   "related": [],
-   "change_date": null,
-   "change_type": null,
-   "id": "v17",
-   "type": "video",
-   "source": "Microsoft Security",
-   "product": [
-    "Defender"
-   ],
-   "title": "Sophos Managed Detection and Response for Microsoft",
-   "url": "https://www.youtube.com/watch?v=xvV8nLBjOjg",
-   "date": "2026-12-12T02:30:17+05:30",
-   "date_precision": "day",
-   "summary": "Partner video: Sophos MDR for Microsoft offers round-the-clock response to ransomware, email and identity threats.",
-   "description": "88% of ransomware attacks occur outside normal business hours. Sophos Managed Detection and Response for Microsoft provides 24/7 defense against ransomware, email compromise, identity threats, and advanced evasive attacks.",
-   "asset": "research/2026-W50/assets/yt-sophos-mdr-for-microsoft.jpg"
   },
   {
    "severity": null,
@@ -1098,35 +946,6 @@
    "date_precision": "day",
    "summary": "Microsoft Threat Intelligence quoted MSRC's notice that the December 2026 security updates are out.",
    "asset": "research/2026-W50/assets/x-msftsecintel-2130368257513111582.png",
-   "replies_summary": "Replies were not reviewed for this post."
-  },
-  {
-   "severity": null,
-   "cvss": null,
-   "exploited": null,
-   "disclosed": null,
-   "engagement": {
-    "likes": 70,
-    "replies": 7,
-    "reposts": 10,
-    "quotes": 0,
-    "impressions": 10160
-   },
-   "related": [],
-   "change_date": null,
-   "change_type": null,
-   "id": "x04",
-   "type": "x",
-   "source": "@msftsecurity",
-   "product": [
-    "Defender"
-   ],
-   "title": "@msftsecurity post 2130391969708781667",
-   "url": "https://x.com/msftsecurity/status/2130391969708781667",
-   "date": "2026-12-09T01:30:01+05:30",
-   "date_precision": "day",
-   "summary": "Microsoft promoted its Leader placement in Gartner's 2026 Email Security Magic Quadrant and Defender's prompt-injection checks in mail.",
-   "asset": "research/2026-W50/assets/x-msftsecurity-2130391969708781667.png",
    "replies_summary": "Replies were not reviewed for this post."
   },
   {
@@ -32627,6 +32446,31 @@
     "CVE-2026-105519"
    ],
    "replies_summary": "One reply shares community hunting scripts, offered without guarantees."
+  },
+  {
+   "severity": null,
+   "cvss": null,
+   "exploited": null,
+   "disclosed": null,
+   "engagement": null,
+   "related": [],
+   "change_date": null,
+   "change_type": null,
+   "id": "t10",
+   "type": "threat",
+   "source": "Microsoft Security Blog",
+   "product": [
+    "Defender"
+   ],
+   "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+   "date": "2026-12-14",
+   "date_precision": "day",
+   "summary": "Microsoft Threat Intelligence traces a DEUTZ software updater compromise that pushed credential-stealing payloads to hundreds of organizations, using an agentic offensive framework possibly derived from ARTEX.",
+   "asset": "research/2026-W50/assets/blog-agentic-offensive-framework-supply-chain.png",
+   "cves": [],
+   "replies_summary": null,
+   "in_window": true
   },
   {
    "severity": null,
