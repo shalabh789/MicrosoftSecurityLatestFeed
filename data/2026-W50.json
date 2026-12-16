@@ -14,20 +14,15 @@
    ]
   },
   {
-   "text": "Patching does not remove attackers already inside. Ask whether internet-facing IIS servers were exposed before patching, and whether machine keys and credentials were replaced, as Microsoft advises after ARTEX-driven attacks.",
+   "text": "On 14 December, Microsoft described a DEUTZ updater supply-chain attack that stole credentials at hundreds of organizations using an agentic framework, possibly ARTEX-derived. Find affected devices, contain them, and rotate exposed credentials and sessions.",
    "item_ids": [
-    "t08",
-    "t09",
-    "x13",
-    "b11",
-    "x16"
+    "t10"
    ]
   },
   {
-   "text": "Two more exploited flaws need action without a normal patch: rotate exposed secrets on classic Azure API Management, and keep the Exchange emergency mitigation, adding the December update after CU1.",
+   "text": "A Tech Community pattern runs an AI coding agent's actions in per-session Azure Container Apps sandboxes while its reasoning stays on AKS. Decide whether agent-executed code should run in isolated sandboxes like this.",
    "item_ids": [
-    "CVE-2026-139934",
-    "CVE-2026-145693"
+    "b08"
    ]
   },
   {
@@ -51,6 +46,11 @@
  ],
  "key_dates": [
   {
+   "date": "2026-12-17",
+   "label": "Microsoft Security Community event: Secure identity and access for every agent, local or cloud",
+   "url": "https://techcommunity.microsoft.com/event/microsoft-security-events/secure-identity-and-access-for-every-agent-local-or-cloud/4569722"
+  },
+  {
    "date": "2027-01-12",
    "label": "Patch Tuesday",
    "url": "https://msrc.microsoft.com/update-guide/"
@@ -59,11 +59,6 @@
    "date": "2027-02-01",
    "label": "BlueHat Silicon Valley 2027 call for papers closes",
    "url": "https://x.com/msftsecresponse/status/2129994584193417572"
-  },
-  {
-   "date": "2027-02-09",
-   "label": "Patch Tuesday",
-   "url": "https://msrc.microsoft.com/update-guide/"
   }
  ],
  "themes": [
@@ -115,7 +110,7 @@
   },
   {
    "name": "Controls for local AI agents on endpoints",
-   "summary": "Microsoft Mechanics ran a week of clips on AI agents that run locally on Windows devices. Defender discovers them, Agent 365 inventories them with risk and usage, Windows 11 Execution Containers isolate them, and Intune policies define where they may read and write. Each agent is scored on runtime risk, exposure and blast radius, and Entra Conditional Access tightens its access as risk rises. A Tech Community pattern isolates coding-agent execution in Azure Container Apps sandboxes, and Reddit users note new Defender agent runtime settings in Intune, still in preview. Security teams should decide who owns inventory and policy for these agents.",
+   "summary": "Mechanics ran a week of clips on AI agents running locally on Windows devices. Defender discovers them, Agent 365 inventories them with risk and usage, Windows 11 Execution Containers isolate them, and Intune policies define where they may read and write. Each agent is scored on runtime risk, exposure and blast radius, and Entra Conditional Access tightens access as risk rises. A Tech Community pattern isolates coding-agent execution in Azure Container Apps sandboxes, Reddit users note preview Defender agent runtime settings in Intune, and a 15 December post says KuppingerCole named Microsoft an Overall Leader in AI security posture management. Teams should decide who owns inventory and policy for them.",
    "item_ids": [
     "v02",
     "v03",
@@ -136,7 +131,8 @@
     "x19",
     "x21",
     "b08",
-    "r03"
+    "r03",
+    "b12"
    ]
   },
   {
@@ -32727,6 +32723,33 @@
    "summary": "A business-level post on ARTEX and other agentic attack frameworks, saying patching ASP.NET and IIS may not be enough without rotating keys and credentials.",
    "asset": "research/2026-W50/assets/blog-beyond-patching-ai-enabled-attacks-artex.png",
    "theme_tag": "Vulnerability response"
+  },
+  {
+   "severity": null,
+   "cvss": null,
+   "exploited": null,
+   "disclosed": null,
+   "engagement": null,
+   "related": [],
+   "change_date": null,
+   "change_type": null,
+   "id": "b12",
+   "type": "blog",
+   "source": "Microsoft Security Blog",
+   "product": [
+    "Defender",
+    "Entra",
+    "Purview",
+    "Other"
+   ],
+   "title": "Microsoft named an Overall Leader in the KuppingerCole Analysts Leadership Compass AI-SPM 2026",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/15/microsoft-named-an-overall-leader-in-the-kuppingercole-analysts-leadership-compass-ai-spm-2026/",
+   "date": "2026-12-15",
+   "date_precision": "day",
+   "summary": "Microsoft says KuppingerCole Analysts named it a Leader in all four categories of its AI security posture management report, and describes how Defender, Entra, Agent 365 and Purview help govern what AI agents can reach.",
+   "asset": "research/2026-W50/assets/blog-kuppingercole-leadership-compass-ai-spm-2026.png",
+   "theme_tag": "Analyst recognition",
+   "in_window": true
   },
   {
    "id": "l01",
