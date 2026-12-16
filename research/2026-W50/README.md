@@ -14,8 +14,8 @@ Window: **2026-12-07 00:00 to 2026-12-13 23:59:59 IST (UTC+05:30)**. CVEs: Decem
 
 Next 60 days (14 Dec 2026 to 11 Feb 2027).
 
-- 2026-12-17: [Microsoft Security Community event: Secure identity and access for every agent, local or cloud](https://techcommunity.microsoft.com/event/microsoft-security-events/secure-identity-and-access-for-every-agent-local-or-cloud/4569722)
 - 2027-01-12: [Patch Tuesday](https://msrc.microsoft.com/update-guide/)
+- 2027-01-19: [The Spy Who Phished Me: An Agentic SOC Immersion Experience](https://msevents.microsoft.com/event?id=1856485866)
 - 2027-02-01: [BlueHat Silicon Valley 2027 call for papers closes](https://x.com/msftsecresponse/status/2129994584193417572)
 
 ## TL;DR

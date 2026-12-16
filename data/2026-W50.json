@@ -46,14 +46,14 @@
  ],
  "key_dates": [
   {
-   "date": "2026-12-17",
-   "label": "Microsoft Security Community event: Secure identity and access for every agent, local or cloud",
-   "url": "https://techcommunity.microsoft.com/event/microsoft-security-events/secure-identity-and-access-for-every-agent-local-or-cloud/4569722"
-  },
-  {
    "date": "2027-01-12",
    "label": "Patch Tuesday",
    "url": "https://msrc.microsoft.com/update-guide/"
+  },
+  {
+   "date": "2027-01-19",
+   "label": "The Spy Who Phished Me: An Agentic SOC Immersion Experience",
+   "url": "https://msevents.microsoft.com/event?id=1856485866"
   },
   {
    "date": "2027-02-01",
@@ -32739,8 +32739,7 @@
    "product": [
     "Defender",
     "Entra",
-    "Purview",
-    "Other"
+    "Purview"
    ],
    "title": "Microsoft named an Overall Leader in the KuppingerCole Analysts Leadership Compass AI-SPM 2026",
    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/15/microsoft-named-an-overall-leader-in-the-kuppingercole-analysts-leadership-compass-ai-spm-2026/",
