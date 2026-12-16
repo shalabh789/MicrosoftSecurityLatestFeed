@@ -78,10 +78,10 @@
   "readme": "research/2026-W50/README.md",
   "data": "data/2026-W50.json",
   "counts": {
-   "video": 20,
-   "x": 21,
+   "video": 14,
+   "x": 20,
    "cve": 1335,
-   "threat": 9,
+   "threat": 10,
    "blog": 11,
    "learn": 86,
    "roadmap": 62,
