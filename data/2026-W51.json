@@ -23,14 +23,14 @@
    ]
   },
   {
-   "text": "Microsoft released Windows Execution Containers guidance, Agent 365 third-party visibility, and a generally available IT Admin MCP server. Assign ownership for local and cloud agents and enforce read-only access with logging first.",
+   "text": "Microsoft released Execution Containers guidance and Agent 365 third-party visibility; Learn lists Microsoft MCP Server for IT Admins as generally available (l38). Assign owners for local and cloud agents and start with read-only access.",
    "item_ids": [
     "v02",
     "v31",
     "b03",
     "b06",
     "x02",
-    "x10"
+    "l38"
    ]
   },
   {
@@ -62,12 +62,12 @@
    "url": "https://learn.microsoft.com/en-us/defender-cloud-apps/release-notes#file-policies-retiring-january-6-2027"
   },
   {
-   "date": "2027-01-12",
-   "label": "Patch Tuesday",
-   "url": "https://msrc.microsoft.com/update-guide/"
+   "date": "2027-01-07",
+   "label": "Navigating Today's AI-Powered Threat Landscape (Microsoft Security live Q&A)",
+   "url": "https://msevents.microsoft.com/event?id=3486189359"
   },
   {
-   "date": "2027-02-09",
+   "date": "2027-01-12",
    "label": "Patch Tuesday",
    "url": "https://msrc.microsoft.com/update-guide/"
   }
@@ -75,48 +75,27 @@
  "themes": [
   {
    "name": "Research: AI-speed attacks, self-propagating NemesIIS worm, and DART response",
-   "summary": "Exploitation of December's critical web-server flaws escalated this week as Microsoft Threat Intelligence reported a self-propagating worm targeting CVE-2026-142748 alongside updated Defender detections and hunting guidance. Separately, Microsoft attributed the SerDia diagnostic updater supply-chain intrusion to an agentic offensive framework potentially derived from ARTEX, prompting DART to publish tactical containment and recovery steps for AI-accelerated intrusions. Defender and Microsoft Perception guidance, paired with Microsoft's ARTEX Q&A sessions, emphasized that patching alone cannot remove post-compromise persistence. Security teams running Windows IIS and .NET Framework must confirm both December updates are installed and hunt for stolen keys.",
+   "summary": "Microsoft Threat Intelligence reported a self-propagating worm exploiting CVE-2026-142748 on IIS and .NET Framework, with updated Defender detections and hunting guidance. It also tied the SerDia supply-chain intrusion to an agentic framework possibly derived from ARTEX, and DART published containment steps for AI-speed intrusions. Microsoft's ARTEX Q&A and Defender and Perception guidance stressed that patching alone does not remove persistence. Owner-added posts extend this: a readiness guide gives twelve recovery tests for reopening an Azure checkout after an ARTEX-style attack, \"Meeting the pace\" introduces new Perception defenses against ARTEX, and \"Beyond ARTEX\" examines CyberStrikeAI, another agentic framework. Teams should confirm both December updates are installed and hunt for stolen keys.",
    "item_ids": [
     "t01",
     "t02",
     "t03",
     "b10",
     "v11",
-    "v13",
     "x06",
     "x07",
     "x08",
     "CVE-2026-142748",
-    "CVE-2026-105519"
-   ]
-  },
-  {
-   "name": "Local and enterprise AI agent governance, sandboxing, and MCP",
-   "summary": "Microsoft published an extensive set of controls for governing AI agents on endpoints and across cloud tenants. Mechanics episodes and X posts detailed Microsoft Execution Containers on Windows, allowing admins to isolate local agents such as GitHub Copilot to approved folders and networks while enforcing policies through Intune, Entra ID, and Defender. On the enterprise side, Microsoft Agent 365 and Security Exposure Management blogs showed how teams can inventory third-party agents and map what internal data they can reach. Meanwhile, practitioners highlighted the general availability of Microsoft MCP Server for IT Admins, advising read-only scoping and audit logging before enabling write actions.",
-   "item_ids": [
-    "v02",
-    "v04",
-    "v05",
-    "v08",
-    "v10",
-    "v15",
-    "v18",
-    "v19",
-    "v31",
-    "b03",
-    "b06",
-    "x02",
-    "x03",
-    "x04",
-    "x05",
-    "x10"
+    "CVE-2026-105519",
+    "b16",
+    "b17",
+    "b18"
    ]
   },
   {
    "name": "Agentic SOC operations, Perception MCP, and Defender-Sentinel convergence",
-   "summary": "Microsoft expanded its agentic security operations architecture across Microsoft Perception, Sentinel, Defender, and Security Copilot. A new Perception MCP server lets teams plug autonomous vulnerability investigation and remediation workflows directly into existing tools, backed by roadmap and blueprint videos describing an integrated agentic SOC. Technical guidance also walked analysts through migrating Sentinel analytics rules to Defender custom detections, estimating Security Copilot compute unit usage, and applying Defender vulnerability shielding to buy protected time before patching. Together, these updates push security operations away from manual alert queues toward unified telemetry and automated remediation with human approval gates.",
+   "summary": "Microsoft expanded agentic security operations across Perception, Sentinel, Defender, and Security Copilot. The Perception MCP server lets tools such as GitHub Copilot CLI and VS Code run Perception playbooks, and roadmap and blueprint videos describe an integrated agentic SOC. A Perception post explains red team agents that test internet-facing web apps from outside and map assumed-breach attack paths across Azure subscriptions and managed identities. \"Meeting the pace\" adds preview Perception playbooks for web pen testing, threat hunting, automatic triage triggers, and incident remediation. Guidance on Sentinel rule conversion, Security Copilot usage estimates, and vulnerability shielding completes the shift toward automated investigation with human approval.",
    "item_ids": [
-    "v01",
     "v17",
     "v20",
     "v22",
@@ -125,7 +104,29 @@
     "b04",
     "b08",
     "b09",
-    "x01"
+    "x01",
+    "b19",
+    "b17"
+   ]
+  },
+  {
+   "name": "Local and enterprise AI agent governance, sandboxing, and MCP",
+   "summary": "Microsoft published controls for governing AI agents on endpoints and across cloud tenants. Mechanics episodes and X posts detailed Microsoft Execution Containers on Windows, which confine local agents such as GitHub Copilot to approved folders and networks, with policies through Intune, Entra ID, and Defender. Blogs on Agent 365 and Security Exposure Management showed how teams can inventory third-party agents and map the internal data they can reach. Sessions on agent ownership and on Entra identity for local and cloud agents added governance practices. Naming an owner for each agent and starting with least-privilege access remain the main planning steps.",
+   "item_ids": [
+    "v02",
+    "v04",
+    "v05",
+    "v08",
+    "v10",
+    "v18",
+    "v19",
+    "v31",
+    "b03",
+    "b06",
+    "x02",
+    "x03",
+    "x04",
+    "x05"
    ]
   },
   {
@@ -484,31 +485,6 @@
    "exploited": null,
    "disclosed": null,
    "engagement": {
-    "views": 598
-   },
-   "related": [],
-   "change_date": null,
-   "change_type": null,
-   "id": "v01",
-   "type": "video",
-   "source": "Microsoft Security",
-   "product": [
-    "Sentinel"
-   ],
-   "title": "Innovate Expert-Led Detection and Response with Microsoft Sentinel",
-   "url": "https://www.youtube.com/watch?v=MTsB2pfdMDI",
-   "date": "2026-12-14T22:30:05+05:30",
-   "date_precision": "day",
-   "summary": "Partner video: Innovate offers expert-led detection and response built on Sentinel, with round-the-clock threat monitoring.",
-   "description": "Real threats get lost in the noise. Innovate delivers expert-led detection and response on Microsoft Sentinel to reduce MTTR, maximize your Microsoft investments, and monitor for threats 24/7.",
-   "asset": "research/2026-W51/assets/yt-innovate-expert-led-detection-and-response-with-mi.jpg"
-  },
-  {
-   "severity": null,
-   "cvss": null,
-   "exploited": null,
-   "disclosed": null,
-   "engagement": {
     "views": 15057
    },
    "related": [
@@ -533,31 +509,6 @@
    "summary": "Mechanics explains Execution Containers, which run local AI agents on Windows inside set limits on files, networks and resources, with policies pushed from Intune.",
    "description": "Run local AI agents on your Windows PCs inside boundaries you define. Put agents like GitHub Copilot, OpenClaw, and OpenAI Codex to work in Microsoft Execution Containers, limit each one to the files, networks, and system resources you approve, and push containment policies centrally from Microsoft Intune.",
    "asset": "research/2026-W51/assets/yt-microsoft-execution-containers-security-and-contro.jpg"
-  },
-  {
-   "severity": null,
-   "cvss": null,
-   "exploited": null,
-   "disclosed": null,
-   "engagement": {
-    "views": 776
-   },
-   "related": [],
-   "change_date": null,
-   "change_type": null,
-   "id": "v03",
-   "type": "video",
-   "source": "Microsoft Security",
-   "product": [
-    "Sentinel"
-   ],
-   "title": "Phoenix Software 24/7 Managed Detection and Response with Microsoft Sentinel",
-   "url": "https://www.youtube.com/watch?v=GkY9TS66_Dk",
-   "date": "2026-12-15T00:30:27+05:30",
-   "date_precision": "day",
-   "summary": "Partner video: Phoenix Software provides 24/7 human-led monitoring, detection and response on Sentinel from a UK-based SOC.",
-   "description": "Most breaches happen when no one is watching, and alert fatigue only makes it worse. Phoenix Software provides 24/7 human-led monitoring, detection, and response powered by Microsoft Sentinel. A UK-based, SC-cleared SOC team delivers real-time threat containment.",
-   "asset": "research/2026-W51/assets/yt-phoenix-software-24-7-managed-detection-and-respon.jpg"
   },
   {
    "severity": null,
@@ -613,58 +564,6 @@
    "summary": "Mechanics clip: adding a folder as read-only in an Intune containment policy lets a local agent use data it was previously blocked from.",
    "description": "How do you grant or deny a local AI agent access to a specific folder? An agent asked to build a dashboard from the CustomerData folder on the local drive is blocked, because that location holds sensitive data. Adding C:\\CustomerData as read-only in a Microsoft Intune containment policy lets the same prompt run, and the dashboard opens.",
    "asset": "research/2026-W51/assets/yt-intune-containment-policies-for-local-ai-agents.jpg"
-  },
-  {
-   "severity": null,
-   "cvss": null,
-   "exploited": null,
-   "disclosed": null,
-   "engagement": {
-    "views": 490
-   },
-   "related": [],
-   "change_date": null,
-   "change_type": null,
-   "id": "v06",
-   "type": "video",
-   "source": "Microsoft Security",
-   "product": [
-    "Sentinel",
-    "Defender"
-   ],
-   "title": "Impresoft 4ward Security Operations Center with Microsoft Sentinel and Microsoft Defender",
-   "url": "https://www.youtube.com/watch?v=guEVlZY-2lI",
-   "date": "2026-12-15T22:30:00+05:30",
-   "date_precision": "day",
-   "summary": "Partner video: Impresoft 4ward runs a SOC offering early detection, continuous monitoring and rapid response on Sentinel and Defender.",
-   "description": "Impresoft 4ward\u2019s Security Operations Center protects organizations of every size with early detection, continuous surveillance, and rapid response, built on Microsoft Sentinel and Microsoft Defender. Raise your defenses with Impresoft 4ward and Microsoft.",
-   "asset": "research/2026-W51/assets/yt-impresoft-4ward-security-operations-center-with-mi.jpg"
-  },
-  {
-   "severity": null,
-   "cvss": null,
-   "exploited": null,
-   "disclosed": null,
-   "engagement": {
-    "views": 1032
-   },
-   "related": [],
-   "change_date": null,
-   "change_type": null,
-   "id": "v07",
-   "type": "video",
-   "source": "Microsoft Security",
-   "product": [
-    "Defender",
-    "Sentinel"
-   ],
-   "title": "CyberOne MXDR as a Service with Microsoft Defender XDR and Microsoft Sentinel",
-   "url": "https://www.youtube.com/watch?v=MBQyzQg-knw",
-   "date": "2026-12-16T00:30:02+05:30",
-   "date_precision": "day",
-   "summary": "Partner video: CyberOne offers MXDR as a service on Defender XDR and Sentinel, with AI-assisted detection and a 24x7 global SOC.",
-   "description": "43% of UK organisations experienced cyber breaches in the past 12 months. CyberOne\u2019s MXDR as a Service, built on Microsoft Defender XDR and Microsoft Sentinel, combines AI-augmented detection and response, a 24x7 global SOC, and Microsoft-certified solution specialists. It gives you complete visibility, controlled response, and board-ready evidence. From risk to resilience.",
-   "asset": "research/2026-W51/assets/yt-cyberone-mxdr-as-a-service-with-microsoft-defender.jpg"
   },
   {
    "severity": null,
@@ -756,8 +655,7 @@
     "views": 15627
    },
    "related": [
-    "x08",
-    "v13"
+    "x08"
    ],
    "change_date": null,
    "change_type": null,
@@ -809,34 +707,6 @@
    "exploited": null,
    "disclosed": null,
    "engagement": {
-    "views": 1930
-   },
-   "related": [
-    "v11"
-   ],
-   "change_date": null,
-   "change_type": null,
-   "id": "v13",
-   "type": "video",
-   "source": "Microsoft Security Community",
-   "product": [
-    "Defender",
-    "Windows"
-   ],
-   "title": "Ask Microsoft Security: Defending against ARTEX and AI-powered attacks",
-   "url": "https://www.youtube.com/watch?v=Rk3SWGu-CGg",
-   "date": "2026-12-17T10:35:47+05:30",
-   "date_precision": "day",
-   "summary": "Community channel upload of the Ask Microsoft Security Q&A on ARTEX and AI-powered attacks, covering exposure, investigation and recovery.",
-   "description": "Threat actors are using agentic AI frameworks like ARTEX to accelerate attacks, including the active exploitation of vulnerabilities in ASP.NET and IIS.",
-   "asset": "research/2026-W51/assets/yt-ask-microsoft-security-defending-against-artex-and-security-community.jpg"
-  },
-  {
-   "severity": null,
-   "cvss": null,
-   "exploited": null,
-   "disclosed": null,
-   "engagement": {
     "views": 663
    },
    "related": [],
@@ -855,60 +725,6 @@
    "summary": "Demo-driven Entra session on ID Governance, PIM, Tenant Governance and Backup and Recovery, with lifecycle and group management examples.",
    "description": "Get a closer look at Microsoft Entra identity governance, privileged access, tenant governance, and recovery in this demo-driven deep dive. We\u2019ll walk through new capabilities across Microsoft Entra ID Governance, Privileged Identity Management (PIM), and Microsoft Entra Tenant Governance, with practical examples spanning identity lifecycle and group management.",
    "asset": "research/2026-W51/assets/yt-strengthen-governance-privileged-access-and-resili.jpg"
-  },
-  {
-   "severity": null,
-   "cvss": null,
-   "exploited": null,
-   "disclosed": null,
-   "engagement": {
-    "views": 979
-   },
-   "related": [],
-   "change_date": null,
-   "change_type": null,
-   "id": "v15",
-   "type": "video",
-   "source": "Microsoft Security",
-   "product": [
-    "Entra",
-    "Defender",
-    "Purview",
-    "Other"
-   ],
-   "title": "Invoke Agent 365 Accelerator with Microsoft Entra, Defender, and Purview",
-   "url": "https://www.youtube.com/watch?v=ls-y8x_k85g",
-   "date": "2026-12-17T22:30:20+05:30",
-   "date_precision": "day",
-   "summary": "Partner video: Invoke's Agent 365 Accelerator manages the agent lifecycle, with governance across Entra, Defender and Purview.",
-   "description": "Invoke Agent 365 Accelerator helps you secure AI adoption by managing the full agent lifecycle, with security and AI innovation running in parallel. Governance runs end to end with Microsoft Entra, Microsoft Defender, and Microsoft Purview, covering identity, access, and data protection.",
-   "asset": "research/2026-W51/assets/yt-invoke-agent-365-accelerator-with-microsoft-entra.jpg"
-  },
-  {
-   "severity": null,
-   "cvss": null,
-   "exploited": null,
-   "disclosed": null,
-   "engagement": {
-    "views": 712
-   },
-   "related": [],
-   "change_date": null,
-   "change_type": null,
-   "id": "v16",
-   "type": "video",
-   "source": "Microsoft Security",
-   "product": [
-    "Defender",
-    "Sentinel"
-   ],
-   "title": "Avertium Fusion MXDR with Microsoft Defender XDR and Microsoft Sentinel",
-   "url": "https://www.youtube.com/watch?v=iYTEb9lcsX4",
-   "date": "2026-12-18T00:30:27+05:30",
-   "date_precision": "day",
-   "summary": "Partner video: Avertium Fusion MXDR combines expert tuning, AI analysis and 24/7 response on Defender XDR and Sentinel.",
-   "description": "Avertium Fusion MXDR for Microsoft combines expert tuning, AI-powered analysis, and 24/7/365 response on Microsoft Defender XDR and Microsoft Sentinel. It gives you more visibility, ownership, and control of your Microsoft environment.",
-   "asset": "research/2026-W51/assets/yt-avertium-fusion-mxdr-with-microsoft-defender-xdr-a.jpg"
   },
   {
    "severity": null,
@@ -1019,31 +835,6 @@
    "exploited": null,
    "disclosed": null,
    "engagement": {
-    "views": 595
-   },
-   "related": [],
-   "change_date": null,
-   "change_type": null,
-   "id": "v21",
-   "type": "video",
-   "source": "Microsoft Security",
-   "product": [
-    "Other"
-   ],
-   "title": "Protiviti Microsoft AI + Security Roadmap & Implementation",
-   "url": "https://www.youtube.com/watch?v=5K_ilC_-mM8",
-   "date": "2026-12-18T22:30:40+05:30",
-   "date_precision": "day",
-   "summary": "Partner video: Protiviti offers an AI and security roadmap and implementation service covering AI governance, platform consolidation, resilience, and data and identity.",
-   "description": "AI unlocks innovation, but it also brings risks like shadow AI, ungoverned agents, data exposure, and compliance gaps. Protiviti\u2019s Microsoft AI + Security Roadmap & Implementation helps you adopt AI with confidence and build the foundation for enterprise AI. It covers trusted AI governance and adoption, platform modernization and consolidation, AI-driven cyber resilience, and data and identity transformation.",
-   "asset": "research/2026-W51/assets/yt-protiviti-microsoft-ai-security-roadmap-implementa.jpg"
-  },
-  {
-   "severity": null,
-   "cvss": null,
-   "exploited": null,
-   "disclosed": null,
-   "engagement": {
     "views": 700
    },
    "related": [],
@@ -1062,32 +853,6 @@
    "summary": "Ignite session on Perception agents that triage and investigate incidents, write detections and confirm exploitable code findings, with humans approving critical actions.",
    "description": "Attackers rarely outsmart defenders. They outpace them. What if a team of AI agents could turn threat intelligence and alerts into action before the attack lands?",
    "asset": "research/2026-W51/assets/yt-microsoft-perception-ai-agents-that-investigate-te.jpg"
-  },
-  {
-   "severity": null,
-   "cvss": null,
-   "exploited": null,
-   "disclosed": null,
-   "engagement": {
-    "views": 542
-   },
-   "related": [],
-   "change_date": null,
-   "change_type": null,
-   "id": "v23",
-   "type": "video",
-   "source": "Microsoft Security",
-   "product": [
-    "Defender",
-    "Sentinel"
-   ],
-   "title": "water Security & Defense Continuously Managed XDR with Microsoft Defender XDR and Sentinel",
-   "url": "https://www.youtube.com/watch?v=nQ-NMG3wsVw",
-   "date": "2026-12-19T00:30:30+05:30",
-   "date_precision": "day",
-   "summary": "Partner video: water IT Security & Defense offers continuously managed XDR on Defender XDR and Sentinel from a Germany-based SOC.",
-   "description": "Limited staff, AI-powered threats, rising alert volumes, and tool sprawl make 24/7 protection hard. water IT Security & Defense provides continuously managed XDR, combining its SOC Core with Microsoft Defender XDR and Microsoft Sentinel to watch your IT environment around the clock. It\u2019s delivered from a Germany-based Security Operations Center, so your data stays local.",
-   "asset": "research/2026-W51/assets/yt-water-security-defense-continuously-managed-xdr-wi.jpg"
   },
   {
    "severity": null,
@@ -1590,37 +1355,6 @@
    "summary": "Microsoft Security linked NSA's December 2 post-quantum cryptography advisory to MDASH's new code-level cryptographic mapping capability.",
    "asset": "research/2026-W51/assets/x-msftsecurity-2134020881185652943.png",
    "replies_summary": "Replies welcome code-level inventory while asking how MDASH handles runtime, config, and dependency cryptography, and suggest assigning an inventory owner early."
-  },
-  {
-   "severity": null,
-   "cvss": null,
-   "exploited": null,
-   "disclosed": null,
-   "engagement": {
-    "likes": 227,
-    "replies": 11,
-    "reposts": 18,
-    "quotes": 1,
-    "impressions": 25825
-   },
-   "related": [],
-   "change_date": null,
-   "change_type": null,
-   "id": "x10",
-   "type": "x",
-   "source": "@buckleyplanet",
-   "product": [
-    "Entra",
-    "Purview",
-    "Intune"
-   ],
-   "title": "@buckleyplanet post 2134672991753494755",
-   "url": "https://x.com/buckleyplanet/status/2134672991753494755",
-   "date": "2026-12-20T21:01:16+05:30",
-   "date_precision": "day",
-   "summary": "Practitioner post noting Microsoft MCP Server for IT Admins is generally available for Entra, Purview, and Intune, urging read-only scoping and query logging first.",
-   "asset": "research/2026-W51/assets/x-buckleyplanet-2134672991753494755.png",
-   "replies_summary": "Replies debate scoping Purview data before connecting agents, using saved read-only queries first, logging two to three weeks of usage before granting write permissions, and enabling audit logging."
   },
   {
    "severity": "Critical",
@@ -32861,7 +32595,8 @@
    "engagement": null,
    "related": [
     "t02",
-    "t01"
+    "t01",
+    "b17"
    ],
    "change_date": null,
    "change_type": null,
@@ -33001,6 +32736,119 @@
    "summary": "MDASH adds code-level findings for cryptographic uses that fall outside NSA CNSA 2.0 and the CNSA 1.0 interim baseline, to help plan post-quantum migration.",
    "asset": "research/2026-W51/assets/blog-mdash-strengthen-cryptography-source-code.png",
    "theme_tag": "Cryptography & PQC"
+  },
+  {
+   "severity": null,
+   "cvss": null,
+   "exploited": null,
+   "disclosed": null,
+   "engagement": null,
+   "related": [],
+   "change_date": null,
+   "change_type": null,
+   "id": "b16",
+   "type": "blog",
+   "source": "Microsoft Mission Critical Blog (Tech Community)",
+   "product": [
+    "Azure",
+    "Entra",
+    "Defender"
+   ],
+   "title": "Proactive Readiness Guide for ARTEX and Agentic Cyberattacks",
+   "url": "https://techcommunity.microsoft.com/blog/microsoftmissioncriticalblog/proactive-readiness-guide-for-artex-and-agentic-cyberattacks/4583998",
+   "date": "2026-12-20",
+   "date_precision": "day",
+   "summary": "A Mission Critical community guide uses a simulated Azure checkout recovery to set out twelve tests that show whether it is safe to reopen after an ARTEX-style attack, covering credentials, isolation, rebuilds and duplicate orders.",
+   "asset": "research/2026-W51/assets/blog-proactive-readiness-guide-artex-agentic-cyberattacks.png",
+   "theme_tag": "Incident response",
+   "in_window": true
+  },
+  {
+   "severity": null,
+   "cvss": null,
+   "exploited": null,
+   "disclosed": null,
+   "engagement": null,
+   "related": [
+    "b10",
+    "b18",
+    "b19"
+   ],
+   "change_date": null,
+   "change_type": null,
+   "id": "b17",
+   "type": "blog",
+   "source": "Microsoft Security Blog",
+   "product": [
+    "Defender",
+    "Azure",
+    "M365"
+   ],
+   "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/",
+   "date": "2026-12-21",
+   "date_precision": "day",
+   "summary": "Microsoft shares updated ARTEX observations, including potentially associated hosting across 71 countries, and announces preview Perception playbooks for web app pen testing, threat hunting, automatic triage and investigation, and incident remediation.",
+   "asset": "research/2026-W51/assets/blog-meeting-the-pace-ai-powered-attacks-agentic-defenses-artex.png",
+   "theme_tag": "AI & agent security",
+   "in_window": true
+  },
+  {
+   "severity": null,
+   "cvss": null,
+   "exploited": null,
+   "disclosed": null,
+   "engagement": null,
+   "related": [
+    "b17"
+   ],
+   "change_date": null,
+   "change_type": null,
+   "id": "b18",
+   "type": "blog",
+   "source": "Microsoft Security Blog",
+   "product": [
+    "Defender",
+    "Azure",
+    "Windows",
+    "M365"
+   ],
+   "title": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+   "date": "2026-12-21",
+   "date_precision": "day",
+   "summary": "Microsoft Security Research profiles CyberStrikeAI, an agentic offensive framework linked to an intrusion at an internet service provider, and sets out defensive priorities for shrinking exposure, protecting identities and secrets, and containing fast-moving intrusions.",
+   "asset": "research/2026-W51/assets/blog-beyond-artex-cyberstrikeai-agentic-offensive-frameworks.png",
+   "theme_tag": "AI & agent security",
+   "in_window": true
+  },
+  {
+   "severity": null,
+   "cvss": null,
+   "exploited": null,
+   "disclosed": null,
+   "engagement": null,
+   "related": [
+    "b17"
+   ],
+   "change_date": null,
+   "change_type": null,
+   "id": "b19",
+   "type": "blog",
+   "source": "Microsoft Perception Blog (Tech Community)",
+   "product": [
+    "Defender",
+    "Azure",
+    "M365"
+   ],
+   "title": "Think like an attacker, defend proactively with red team agents in Microsoft Perception",
+   "url": "https://techcommunity.microsoft.com/blog/perception-blog/think-like-an-attacker-defend-proactively-with-red-team-agents-in-microsoft-perc/4584621",
+   "date": "2026-12-23",
+   "date_precision": "day",
+   "summary": "Perception describes red team agent playbooks that test internet-facing web applications for exploitable weaknesses and map assumed-breach attack paths across Azure subscriptions and managed identities, with human approval for critical actions.",
+   "asset": "research/2026-W51/assets/blog-perception-red-team-agents-think-like-an-attacker.png",
+   "theme_tag": "Security operations",
+   "in_window": true
   },
   {
    "severity": null,
