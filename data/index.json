@@ -106,5 +106,23 @@
    "change": 13,
    "reddit": 5
   }
+ },
+ {
+  "week": "2026-W52",
+  "start": "2026-12-21T00:00:00+05:30",
+  "end": "2026-12-27T23:59:59+05:30",
+  "readme": "research/2026-W52/README.md",
+  "data": "data/2026-W52.json",
+  "counts": {
+   "video": 9,
+   "x": 11,
+   "cve": 1344,
+   "threat": 8,
+   "blog": 7,
+   "learn": 85,
+   "roadmap": 58,
+   "change": 14,
+   "reddit": 5
+  }
  }
 ]
